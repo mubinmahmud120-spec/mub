@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Sumaia, My Love</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #ff4f93, #ff8fbd, #ffd6e8, #ffe9f2);
+      background-size: 400% 400%;
+      animation: backgroundMove 14s ease infinite;
+      color: #4a1028;
+      overflow-x: hidden;
+    }
+
+    body.arabic-mode {
+      direction: rtl;
+      font-family: "Tahoma", "Segoe UI", Arial, sans-serif;
+    }
+
+    @keyframes backgroundMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      font-size: 22px;
+      opacity: 0.6;
+      animation: floatUp linear infinite;
+      color: #b30059;
+      font-weight: 900;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.75; }
+      100% { transform: translateY(-115vh) rotate(360deg); opacity: 0; }
+    }
+
+    .love-storm {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 50;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      background: rgba(255, 210, 232, 0.22);
+      backdrop-filter: blur(7px);
+    }
+
+    .love-storm.active { opacity: 1; }
+
+    .storm-love {
+      position: absolute;
+      font-weight: 1000;
+      color: #b30059;
+      text-shadow: 0 4px 14px rgba(255, 255, 255, 1), 0 0 22px rgba(255, 0, 120, 0.55);
+      animation: loveDance linear infinite;
+      white-space: nowrap;
+    }
+
+    body.idle-love main,
+    body.idle-love nav,
+    body.idle-love .page-controls,
+    body.idle-love .floating-hearts {
+      filter: blur(7px);
+      opacity: 0.45;
+      transition: filter 0.5s ease, opacity 0.5s ease;
+    }
+
+    main, nav, .page-controls, .floating-hearts {
+      transition: filter 0.5s ease, opacity 0.5s ease;
+    }
+
+    @keyframes loveDance {
+      0% { transform: translate(0, 0) rotate(0deg) scale(0.7); opacity: 0; }
+      10% { opacity: 1; }
+      50% { transform: translate(var(--move-x), var(--move-y)) rotate(180deg) scale(1.15); opacity: 1; }
+      100% { transform: translate(calc(var(--move-x) * -1), calc(var(--move-y) * -1)) rotate(360deg) scale(0.85); opacity: 0; }
+    }
+
+    nav {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(96%, 1180px);
+      padding: 12px 16px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 20;
+      box-shadow: 0 10px 35px rgba(126, 0, 54, 0.18);
+    }
+
+    .logo {
+      font-weight: 900;
+      color: #b30059;
+      font-size: 18px;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-links button, .lang-btn, .page-btn {
+      border: none;
+      cursor: pointer;
+      padding: 9px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      color: #a8004b;
+      font-weight: 800;
+      transition: 0.25s;
+    }
+
+    .nav-links button:hover, .nav-links button.active, .lang-btn:hover, .lang-btn.active, .page-btn:hover {
+      background: #d41469;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .lang-box { display: flex; gap: 6px; }
+
+    main {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      padding: 120px 20px 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .page {
+      display: none;
+      width: min(1120px, 100%);
+      min-height: 72vh;
+      animation: pageFade 0.55s ease;
+    }
+
+    .page.active { display: flex; align-items: center; }
+
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateY(20px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .glass-card {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      border: 2px solid rgba(255, 255, 255, 0.74);
+      border-radius: 38px;
+      padding: 48px 42px;
+      box-shadow: 0 25px 70px rgba(126, 0, 54, 0.28);
+    }
+
+    .center { text-align: center; }
+
+    .small-title {
+      font-size: 18px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #d41469;
+      margin-bottom: 14px;
+      font-weight: 900;
+    }
+
+    h1 {
+      font-size: clamp(44px, 8vw, 96px);
+      color: #b30059;
+      margin-bottom: 18px;
+      line-height: 1.05;
+      text-shadow: 0 4px 12px rgba(255, 255, 255, 0.6);
+    }
+
+    h2 {
+      font-size: clamp(34px, 5vw, 58px);
+      color: #9c0046;
+      margin-bottom: 26px;
+      text-align: center;
+    }
+
+    h3 {
+      color: #c7005a;
+      font-size: 26px;
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: clamp(17px, 2vw, 20px);
+      line-height: 1.85;
+      margin-bottom: 18px;
+    }
+
+    .quote {
+      text-align: center;
+      font-size: clamp(24px, 4vw, 42px);
+      color: #8f003f;
+      font-weight: 900;
+      line-height: 1.4;
+      margin-top: 25px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.84);
+      border-radius: 28px;
+      padding: 26px;
+      box-shadow: 0 15px 38px rgba(126, 0, 54, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      transition: 0.3s;
+    }
+
+    .card:hover { transform: translateY(-8px) scale(1.02); }
+
+    .reasons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .reason {
+      background: rgba(255, 255, 255, 0.78);
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      color: #a8004b;
+      box-shadow: 0 8px 18px rgba(126, 0, 54, 0.12);
+    }
+
+    .page-controls {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(14px);
+      padding: 10px 14px;
+      border-radius: 999px;
+      box-shadow: 0 10px 32px rgba(126, 0, 54, 0.18);
+    }
+
+    #pageCounter {
+      color: #9c0046;
+      font-weight: 900;
+      min-width: 82px;
+      text-align: center;
+    }
+
+    @media (max-width: 890px) {
+      nav { flex-direction: column; }
+      main { padding-top: 190px; padding-bottom: 95px; }
+      .nav-links button, .lang-btn { padding: 8px 10px; font-size: 13px; }
+    }
+
+    @media (max-width: 600px) {
+      .glass-card { padding: 30px 22px; border-radius: 26px; }
+      main { padding-top: 210px; }
+      .page-controls { width: 94%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-hearts" id="hearts"></div>
+  <div class="love-storm" id="loveStorm"></div>
+
+  <nav>
+    <div class="logo">💗 Sumaia</div>
+    <div class="nav-links">
+      <button onclick="showPage('home')" data-page="home" data-en="Home" data-ar="الرئيسية">Home</button>
+      <button onclick="showPage('letter')" data-page="letter" data-en="Letter" data-ar="الرسالة">Letter</button>
+      <button onclick="showPage('strength')" data-page="strength" data-en="Strength" data-ar="القوة">Strength</button>
+      <button onclick="showPage('dua')" data-page="dua" data-en="Dua" data-ar="الدعاء">Dua</button>
+      <button onclick="showPage('reasons')" data-page="reasons" data-en="Reasons" data-ar="الأسباب">Reasons</button>
+      <button onclick="showPage('admire')" data-page="admire" data-en="Admire" data-ar="الإعجاب">Admire</button>
+      <button onclick="showPage('forever')" data-page="forever" data-en="Forever" data-ar="للأبد">Forever</button>
+    </div>
+    <div class="lang-box">
+      <button class="lang-btn active" onclick="setLanguage('en')">English</button>
+      <button class="lang-btn" onclick="setLanguage('ar')">العربية</button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="page active" id="home-en">
+      <div class="glass-card center">
+        <div class="small-title">A digital love book</div>
+        <h1>For Sumaia</h1>
+        <p>Sumaia, you are my peace, my happiness, my comfort, my favorite person, and one of the most beautiful blessings in my life. This website is not just a page — it is a little world made for you, Sumaia.</p>
+        <p>Every chapter is for you. Every word is for you. Every heartbeat behind this belongs to you, Sumaia.</p>
+        <div class="quote">Welcome to your love book, Sumaia 💗</div>
+      </div>
+    </section>
+
+    <section class="page" id="letter-en">
+      <div class="glass-card">
+        <h2>My Heart For Sumaia</h2>
+        <p>My habibti, my roohi, my qalbi, ya nour el ain… wallahi I don’t even know how to explain how much you mean to me. Sumaia, you became my comfort, my peace, my happiness, and the most beautiful part of my life. Ya qamar, ya amar, your smile heals me in ways words never can.</p>
+        <p>Ya eyouni, ya malaki, ya wardeh… I never want to lose someone as precious as you, Sumaia. Habibti, enti hayati, enti omri. You are my soulmate, my best friend, my home. Ya ruh qalbi, ya habib el rooh… my love for you is deep, real, pure, and forever.</p>
+        <p>Ya sokarti, ya albi, ya fouadi, ya baadi… ana bahebik forever. Every moment with you feels special, Sumaia. Every conversation with you gives me peace, and every time I hear your voice my heart feels safe. You became the light in my darkest days, the calm in my chaos, and the reason I smile without even realizing it.</p>
+        <p>You make me feel valued, understood, supported, wanted, cherished, complete, alive, free, accepted, appreciated, connected, uplifted, inspired, adored, respected, trusted, safe, joyful, and deeply loved. Sumaia, your beautiful eyes, your hair, your smile, your soul, and your heart make me forget that life can be hard sometimes.</p>
+        <div class="quote">Sumaia, I love you forever and always. 💗</div>
+      </div>
+    </section>
+
+    <section class="page" id="strength-en">
+      <div class="glass-card">
+        <h2>You Give Me Strength</h2>
+        <p>Trust me, Sumaia, there are moments when life gets exhausting and heavy, moments where I feel drained and tired, but every single time I think about you, I feel strength again. I remember that I have someone worth fighting for, someone worth improving for, someone I never want to disappoint.</p>
+        <p>Sumaia, you are the reason I push myself harder every day, the reason I still believe in beautiful days even when life feels dark. Your love gives me strength, your presence gives me peace, and your existence alone makes my world brighter.</p>
+        <p>I admire your soul, Sumaia. You are beautiful, wonderful, amazing, and honestly I can’t even think of the right words to fully describe you or my feelings toward you. You are a woman I admire so much, and in some ways I even want to be like you because of how hardworking, smart, dedicated, loving, and genuine you are.</p>
+      </div>
+    </section>
+
+    <section class="page" id="dua-en">
+      <div class="glass-card">
+        <h2>My Dua For Sumaia</h2>
+        <p>Before you, Sumaia, I prayed to Allah for someone who could love me, respect me, stay loyal to me, support me, and be my lifelong partner in this dunya and in the akhirah. Somehow Allah answered those prayers through you. I got a Sumaia. One of one. Truly irreplaceable.</p>
+        <p>Nothing in this world could ever replace the place you have in my heart, Sumaia. I love you so much that time itself feels like it doesn’t exist when it comes to us.</p>
+        <p>You have no idea how happy you made me, Sumaia. Having you in my life changed my whole point of view. You became one of the greatest blessings Allah ever gave me. What I have with you is something no money in this world could ever buy or replace.</p>
+        <p>I pray not only that you receive everything your heart desires, but I pray that I become the man you prayed for too — the man Allah wrote for you after all your patience and duas.</p>
+        <p>May Allah protect your heart from sadness, Sumaia. May Allah bless you with endless happiness, success, peace, health, love, barakah, and comfort. May Allah accept every single one of your duas and give you a long, beautiful, meaningful life full of laughter, love, and light. May He always keep your smile bright and your heart at peace.</p>
+      </div>
+    </section>
+
+    <section class="page" id="reasons-en">
+      <div class="glass-card">
+        <h2>Why Sumaia Is So Special</h2>
+        <div class="grid">
+          <div class="card"><h3>Your Heart</h3><p>Sumaia, your heart is soft, caring, loyal, and rare. The way you love and care makes you unforgettable.</p></div>
+          <div class="card"><h3>Your Beauty</h3><p>Sumaia, your beauty is not only in your face, but in your soul, your kindness, your smile, and your energy.</p></div>
+          <div class="card"><h3>Your Strength</h3><p>Sumaia, you are hardworking, smart, dedicated, and inspiring. I look up to you more than you know.</p></div>
+          <div class="card"><h3>Your Love</h3><p>Sumaia, your love feels like peace, comfort, warmth, safety, and home. You make my life brighter.</p></div>
+        </div>
+        <div class="reasons">
+          <span class="reason">Sumaia is beautiful</span><span class="reason">Sumaia is amazing</span><span class="reason">Sumaia is precious</span><span class="reason">Sumaia is my peace</span><span class="reason">Sumaia is my happiness</span><span class="reason">Sumaia is my heart</span><span class="reason">Sumaia is my favorite</span><span class="reason">Sumaia is one of one</span><span class="reason">Sumaia is my comfort</span><span class="reason">Sumaia is my blessing</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="admire-en">
+      <div class="glass-card">
+        <h2>The Woman I Admire Most Sumaia</h2>
+        <p>Sumaia, one of the things I admire most about you is how incredibly hardworking you are. You do not just talk about effort you live it. You show up, you keep going, and you put your heart into the things that matter to you. That kind of dedication is rare, beautiful, and honestly inspiring.</p>
+        <p>Sumaia, people may see your smile, your beauty, and your calm energy, but I see so much more. I see the work you put in when nobody is watching. I see the patience, the discipline, the tired days where you still keep pushing, and the quiet strength you carry inside you. That is what makes you so amazing.</p>
+        <p>You are not only beautiful, Sumaia. You are intelligent, thoughtful, mature, caring, loyal, genuine, and strong. You have a way of handling life that makes me respect you deeply. You carry yourself with grace, and even when things are not easy, you still try your best. That is something I will always admire about you.</p>
+        <p>Sumaia, your work ethic is beautiful. The way you put effort into your goals, your responsibilities, your family, your future, and the people you love shows the kind of woman you are. You are not lazy with your heart, your dreams, or your life. You give effort, and that effort makes you shine even more.</p>
+        <p>I honestly look up to you, Sumaia. The way you keep going when life gets heavy, the way you stay dedicated, the way you keep improving, and the way you still remain kind through everything makes you one of the most wonderful women I have ever known.</p>
+        <p>Sumaia, you are hardworking. You are powerful. You are graceful. You are smart. You are loving. You are patient. You are precious. You are rare. You are one of one. You are the type of woman people pray for and the type of woman a man should never take for granted.</p>
+        <p>The more I know you, Sumaia, the more I admire you. Your beauty catches the eye, but your character captures the heart. Your effort, your kindness, your loyalty, your intelligence, your heart, and your soul make you truly unforgettable.</p>
+        <div class="quote">Sumaia, Allah truly created someone special when He created you. ❤️</div>
+      </div>
+    </section>
+
+    <section class="page" id="forever-en">
+      <div class="glass-card center">
+        <h2>Forever And Always, Sumaia</h2>
+        <p>My beautiful Sumaia, you will always be my priority no matter how tired I am or how stressful life gets, because talking to you makes everything feel better. You are honestly heaven in this world for me.</p>
+        <p>I will continue working hard to make you proud, to make my parents proud, and to build a beautiful future for us together, Sumaia. You are an amazing woman. I would not change anything about you, and I cannot wait to spend more time with you.</p>
+        <p>Sumaia, I love you so much. More than words could ever explain. Forever and always.</p>
+        <div class="quote">I love you, Sumaia. More than words could ever explain. Forever and always. 💖</div>
+      </div>
+    </section>
+
+    <section class="page" id="home-ar">
+      <div class="glass-card center">
+        <div class="small-title">كتاب حب رقمي</div>
+        <h1>إلى Sumaia</h1>
+        <p>Sumaia، أنتِ راحتي، وسلامي، وسعادتي، وشخصي المفضل، ومن أجمل النعم في حياتي. هذا الموقع ليس مجرد صفحة — إنه عالم صغير صُنع من أجلكِ يا Sumaia.</p>
+        <p>كل فصل لكِ. كل كلمة لكِ. وكل نبضة خلف هذا الكلام لكِ يا Sumaia.</p>
+        <div class="quote">مرحبًا بكِ في كتاب حبكِ يا Sumaia 💗</div>
+      </div>
+    </section>
+
+    <section class="page" id="letter-ar">
+      <div class="glass-card">
+        <h2>قلبي من أجل Sumaia</h2>
+        <p>حبيبتي، روحي، قلبي، يا نور العين… والله لا أعرف كيف أشرح لكِ كم تعنين لي. يا Sumaia، لقد أصبحتِ راحتي، وسلامي، وسعادتي، وأجمل جزء في حياتي. يا قمر، ابتسامتكِ تشفيني بطرق لا تستطيع الكلمات وصفها.</p>
+        <p>يا عيوني، يا ملاكي، يا وردتي… لا أريد أبدًا أن أخسر شخصًا ثمينًا مثلكِ يا Sumaia. حبيبتي، أنتِ حياتي، أنتِ عمري. أنتِ توأم روحي، وصديقتي المفضلة، وبيتي. يا روح قلبي، يا حبيب الروح… حبي لكِ عميق، حقيقي، نقي، وأبدي.</p>
+        <p>يا سكرتي، يا قلبي، يا فؤادي، يا بعدي… أنا أحبك للأبد. كل لحظة معكِ يا Sumaia تشعرني بأنها مميزة. كل حديث معكِ يعطيني السلام، وكل مرة أسمع فيها صوتكِ يشعر قلبي بالأمان. أصبحتِ النور في أيامي المظلمة، والهدوء وسط فوضاي، والسبب الذي يجعلني أبتسم دون أن أشعر.</p>
+        <p>أنتِ تجعلينني أشعر بأنني مقدّر، مفهوم، مدعوم، مرغوب، محبوب، كامل، حي، حر، مقبول، محل تقدير، متصل، مرفوع الروح، ملهم، معشوق، محترم، موثوق، آمن، سعيد، ومحبوب بعمق. يا Sumaia، عيناكِ الجميلتان، وشعركِ، وابتسامتكِ، وروحكِ، وقلبكِ تجعلني أنسى أن الحياة قد تكون صعبة أحيانًا.</p>
+        <div class="quote">Sumaia، أحبك للأبد ودائمًا. 💗</div>
+      </div>
+    </section>
+
+    <section class="page" id="strength-ar">
+      <div class="glass-card">
+        <h2>أنتِ تعطينني القوة</h2>
+        <p>صدقيني يا Sumaia، هناك لحظات تصبح فيها الحياة متعبة وثقيلة، ولحظات أشعر فيها بالإرهاق والتعب، لكن في كل مرة أفكر فيكِ أشعر بالقوة من جديد. أتذكر أن لدي شخصًا يستحق أن أقاتل من أجله، شخصًا يستحق أن أصبح أفضل من أجله، وشخصًا لا أريد أبدًا أن أخيّبه.</p>
+        <p>يا Sumaia، أنتِ السبب الذي يجعلني أدفع نفسي أكثر كل يوم، والسبب الذي يجعلني أؤمن بالأيام الجميلة حتى عندما تبدو الحياة مظلمة. حبكِ يعطيني القوة، ووجودكِ يعطيني السلام، ومجرد وجودكِ يجعل عالمي أكثر إشراقًا.</p>
+        <p>أنا معجب بروحكِ يا Sumaia. أنتِ جميلة، رائعة، مدهشة، وبصدق لا أستطيع أن أجد الكلمات المناسبة لأصفكِ أو أصف مشاعري تجاهكِ. أنتِ امرأة أُعجب بها كثيرًا، وفي بعض الطرق أريد حتى أن أكون مثلكِ بسبب اجتهادكِ، وذكائكِ، وتفانيكِ، وحبكِ، وصدقكِ.</p>
+      </div>
+    </section>
+
+    <section class="page" id="dua-ar">
+      <div class="glass-card">
+        <h2>دعائي من أجل Sumaia</h2>
+        <p>قبل أن أعرفكِ يا Sumaia، دعوت الله أن يرزقني بشخص يحبني، ويحترمني، ويبقى وفيًا لي، ويدعمني، ويكون شريك حياتي في الدنيا والآخرة. وبطريقة جميلة استجاب الله لتلك الدعوات بكِ. لقد رزقني بـ Sumaia. واحدة لا تتكرر. لا يمكن استبدالكِ أبدًا.</p>
+        <p>لا شيء في هذا العالم يستطيع أن يأخذ المكان الذي تملكينه في قلبي يا Sumaia. أحبكِ كثيرًا لدرجة أن الوقت نفسه يبدو وكأنه لا وجود له عندما يتعلق الأمر بنا.</p>
+        <p>لا تعرفين كم جعلتِني سعيدًا يا Sumaia. وجودكِ في حياتي غيّر نظرتي لكل شيء. أصبحتِ واحدة من أعظم النعم التي رزقني الله بها. ما أملكه معكِ شيء لا يستطيع أي مال في الدنيا أن يشتريه أو يستبدله.</p>
+        <p>أدعو الله أن يعطيكِ كل ما يتمناه قلبكِ، وأدعو أيضًا أن أكون الرجل الذي دعوتِ الله من أجله — الرجل الذي كتبه الله لكِ بعد صبركِ ودعواتكِ.</p>
+        <p>اللهم احفظ قلب Sumaia من الحزن. اللهم ارزقها السعادة، والنجاح، والسلام، والصحة، والحب، والبركة، والراحة. اللهم تقبل كل دعواتها، وارزقها حياة طويلة، جميلة، مليئة بالمعنى، والضحك، والحب، والنور. اللهم اجعل ابتسامتها دائمًا مشرقة وقلبها دائمًا مطمئنًا.</p>
+      </div>
+    </section>
+
+    <section class="page" id="reasons-ar">
+      <div class="glass-card">
+        <h2>لماذا Sumaia مميزة جدًا</h2>
+        <div class="grid">
+          <div class="card"><h3>قلبكِ</h3><p>يا Sumaia، قلبكِ لطيف، حنون، وفيّ، ونادر. طريقة حبكِ واهتمامكِ تجعلكِ لا تُنسين.</p></div>
+          <div class="card"><h3>جمالكِ</h3><p>يا Sumaia، جمالكِ ليس فقط في وجهكِ، بل في روحكِ، ولطفكِ، وابتسامتكِ، وطاقتكِ.</p></div>
+          <div class="card"><h3>قوتكِ</h3><p>يا Sumaia، أنتِ مجتهدة، ذكية، مخلصة، وملهمة. أنا أُعجب بكِ أكثر مما تتخيلين.</p></div>
+          <div class="card"><h3>حبكِ</h3><p>يا Sumaia، حبكِ يشعرني بالسلام، والراحة، والدفء، والأمان، والبيت. أنتِ تجعلين حياتي أجمل.</p></div>
+        </div>
+        <div class="reasons">
+          <span class="reason">Sumaia جميلة</span><span class="reason">Sumaia رائعة</span><span class="reason">Sumaia ثمينة</span><span class="reason">Sumaia سلامي</span><span class="reason">Sumaia سعادتي</span><span class="reason">Sumaia قلبي</span><span class="reason">Sumaia المفضلة لدي</span><span class="reason">Sumaia واحدة لا تتكرر</span><span class="reason">Sumaia راحتي</span><span class="reason">Sumaia نعمتي</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="admire-ar">
+      <div class="glass-card">
+        <h2>المرأة التي أُعجب بها أكثر — Sumaia</h2>
+        <p>يا Sumaia، من أكثر الأشياء التي أُعجب بها فيكِ أنكِ مجتهدة جدًا. أنتِ لا تتكلمين فقط عن الجهد، بل تعيشينه. تستمرين، وتحاولين، وتضعين قلبكِ في الأشياء المهمة لكِ. هذا النوع من التفاني نادر، جميل، وملهم جدًا.</p>
+        <p>يا Sumaia، قد يرى الناس ابتسامتكِ وجمالكِ وهدوءكِ، لكنني أرى أكثر من ذلك بكثير. أرى الجهد الذي تضعينه عندما لا يراكِ أحد. أرى صبركِ، وانضباطكِ، والأيام التي تكونين فيها متعبة ومع ذلك تستمرين. هذه القوة الهادئة داخلكِ هي ما يجعلكِ مذهلة.</p>
+        <p>أنتِ لستِ جميلة فقط يا Sumaia. أنتِ ذكية، عميقة التفكير، ناضجة، حنونة، وفية، صادقة، وقوية. لديكِ طريقة في التعامل مع الحياة تجعلني أحترمكِ بعمق. أنتِ تحملين نفسكِ برقي، وحتى عندما لا تكون الأمور سهلة، تبذلين أفضل ما لديكِ.</p>
+        <p>يا Sumaia، اجتهادكِ جميل. الطريقة التي تضعين بها جهدكِ في أهدافكِ، ومسؤولياتكِ، وعائلتكِ، ومستقبلكِ، والناس الذين تحبينهم تُظهر أي نوع من النساء أنتِ. أنتِ لا تبخلين بجهدكِ، لا في قلبكِ، ولا في أحلامكِ، ولا في حياتكِ.</p>
+        <p>أنا بصدق أُعجب بكِ يا Sumaia. الطريقة التي تستمرين بها عندما تصبح الحياة ثقيلة، وطريقتكِ في البقاء مخلصة ومجتهدة، وطريقتكِ في التحسن، ومع ذلك تبقين لطيفة، تجعلكِ واحدة من أروع النساء اللواتي عرفتهن.</p>
+        <p>يا Sumaia، أنتِ مجتهدة. أنتِ قوية. أنتِ راقية. أنتِ ذكية. أنتِ محبة. أنتِ صبورة. أنتِ ثمينة. أنتِ نادرة. أنتِ واحدة لا تتكرر. أنتِ من نوع النساء الذي يدعو الإنسان الله أن يرزقه به، ومن نوع النساء الذي لا يجب أن يُؤخذ وجوده كأمر عادي.</p>
+        <p>كلما عرفتكِ أكثر يا Sumaia، زاد إعجابي بكِ. جمالكِ يلفت النظر، لكن شخصيتكِ تأسر القلب. جهدكِ، ولطفكِ، ووفاؤكِ، وذكاؤكِ، وقلبكِ، وروحكِ تجعل منكِ إنسانة لا تُنسى أبدًا.</p>
+        <div class="quote">يا Sumaia، لقد خلق الله فيكِ شيئًا مميزًا حقًا. ❤️</div>
+      </div>
+    </section>
+
+    <section class="page" id="forever-ar">
+      <div class="glass-card center">
+        <h2>للأبد ودائمًا يا Sumaia</h2>
+        <p>يا Sumaia الجميلة، ستظلين دائمًا أولويتي مهما كنت متعبًا أو مهما كانت الحياة مرهقة، لأن الحديث معكِ يجعل كل شيء أفضل. أنتِ بصدق جنة في هذه الدنيا بالنسبة لي.</p>
+        <p>سأستمر في العمل بجد لأجعلكِ فخورة، ولأجعل والديّ فخورين، ولأبني مستقبلًا جميلًا لنا معًا يا Sumaia. أنتِ امرأة مدهشة. لن أغير شيئًا فيكِ، ولا أستطيع الانتظار لأقضي وقتًا أكثر معكِ.</p>
+        <p>يا Sumaia، أحبكِ كثيرًا. أكثر مما تستطيع الكلمات أن تشرح. للأبد ودائمًا.</p>
+        <div class="quote">أحبك يا Sumaia أكثر مما تستطيع الكلمات أن تشرح. للأبد ودائمًا. 💖</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="page-controls">
+    <button class="page-btn" onclick="previousPage()">← Back</button>
+    <span id="pageCounter">1 / 7</span>
+    <button class="page-btn" onclick="nextPage()">Next →</button>
+  </div>
+
+  <script>
+    const heartsContainer = document.getElementById("hearts");
+    const loveStorm = document.getElementById("loveStorm");
+    const heartSymbols = ["💗", "💕", "💖", "💘", "🌸", "✨", "Sumaia"];
+    const stormMessages = ["I LOVE SUMAIA", "💗 I LOVE SUMAIA 💗", "💕 SUMAIA 💕", "I LOVE YOU SUMAIA", "💖", "💘", "💕"];
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = Math.random() * 6 + 7 + "s";
+      heart.style.fontSize = Math.random() * 16 + 16 + "px";
+      heartsContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), 13000);
+    }
+    setInterval(createHeart, 330);
+
+    let idleTimer;
+    let stormInterval;
+    let stormIsActive = false;
+
+    function createStormLove() {
+      const love = document.createElement("div");
+      love.className = "storm-love";
+      love.textContent = stormMessages[Math.floor(Math.random() * stormMessages.length)];
+      love.style.left = Math.random() * 92 + "vw";
+      love.style.top = Math.random() * 88 + "vh";
+      love.style.fontSize = Math.random() * 34 + 24 + "px";
+      love.style.animationDuration = Math.random() * 3 + 4 + "s";
+      love.style.setProperty("--move-x", (Math.random() * 260 - 130) + "px");
+      love.style.setProperty("--move-y", (Math.random() * 260 - 130) + "px");
+      loveStorm.appendChild(love);
+      setTimeout(() => love.remove(), 7000);
+    }
+
+    function startLoveStorm() {
+      if (stormIsActive) return;
+      stormIsActive = true;
+      document.body.classList.add("idle-love");
+      loveStorm.classList.add("active");
+      stormInterval = setInterval(() => {
+        for (let i = 0; i < 10; i++) createStormLove();
+      }, 180);
+    }
+
+    function stopLoveStorm() {
+      stormIsActive = false;
+      document.body.classList.remove("idle-love");
+      loveStorm.classList.remove("active");
+      clearInterval(stormInterval);
+      loveStorm.innerHTML = "";
+    }
+
+    function resetIdleTimer() {
+      stopLoveStorm();
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(startLoveStorm, 5000);
+    }
+
+    ["mousemove", "mousedown", "touchstart", "touchmove", "keydown", "scroll"].forEach(eventName => {
+      document.addEventListener(eventName, resetIdleTimer, { passive: true });
+    });
+
+    resetIdleTimer();
+
+    const pageOrder = ["home", "letter", "strength", "dua", "reasons", "admire", "forever"];
+    let currentLang = "en";
+    let currentPage = "home";
+
+    function showPage(pageName) {
+      currentPage = pageName;
+      document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
+      document.getElementById(pageName + "-" + currentLang).classList.add("active");
+
+      document.querySelectorAll(".nav-links button").forEach(button => {
+        button.classList.toggle("active", button.dataset.page === pageName);
+      });
+
+      document.getElementById("pageCounter").textContent = (pageOrder.indexOf(pageName) + 1) + " / " + pageOrder.length;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function nextPage() {
+      const index = pageOrder.indexOf(currentPage);
+      const next = pageOrder[(index + 1) % pageOrder.length];
+      showPage(next);
+    }
+
+    function previousPage() {
+      const index = pageOrder.indexOf(currentPage);
+      const previous = pageOrder[(index - 1 + pageOrder.length) % pageOrder.length];
+      showPage(previous);
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.body.classList.toggle("arabic-mode", lang === "ar");
+
+      const buttons = document.querySelectorAll(".lang-btn");
+      buttons.forEach(btn => btn.classList.remove("active"));
+      buttons[lang === "en" ? 0 : 1].classList.add("active");
+
+      document.querySelectorAll(".nav-links button").forEach(button => {
+        button.textContent = lang === "en" ? button.dataset.en : button.dataset.ar;
+      });
+
+      showPage(currentPage);
+    }
+
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "ArrowRight") nextPage();
+      if (event.key === "ArrowLeft") previousPage();
+    });
+
+    showPage("home");
+  </script>
+</body>
+</html>
